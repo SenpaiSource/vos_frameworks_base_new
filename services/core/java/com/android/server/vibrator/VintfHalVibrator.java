@@ -394,6 +394,8 @@ class VintfHalVibrator {
                 if (duration == 0 && keyboard) {
                     duration = playLivetapWaveform(
                             LiveTapWaveforms.fromDuration(milliseconds, false), intensity);
+                } else if (duration == 0 && milliseconds <= 12) {
+                    duration = playLivetapWaveform(LiveTapWaveforms.TICK, intensity);
                 }
                 if (duration > 0) {
                     scheduleLivetapFinish(duration, /* singleWaveform= */ true, null);
@@ -876,14 +878,18 @@ class VintfHalVibrator {
             stopLivetap();
             long duration = 0;
             if (usage == VibrationAttributes.USAGE_IME_FEEDBACK) {
-                if (effectId == LiveTapWaveforms.CLICK || effectId == LiveTapWaveforms.TICK) {
-                    duration = playLivetapWaveform(LiveTapWaveforms.KEYBOARD_LIGHT, intensity);
-                } else if (effectId == LiveTapWaveforms.HEAVY_CLICK) {
+                if (effectId == LiveTapWaveforms.CLICK || effectId == LiveTapWaveforms.TICK
+                        || effectId == LiveTapWaveforms.PRIMITIVE_TICK) {
                     duration = playLivetapWaveform(LiveTapWaveforms.KEYBOARD_MEDIUM, intensity);
+                } else if (effectId == LiveTapWaveforms.HEAVY_CLICK) {
+                    duration = playLivetapWaveform(LiveTapWaveforms.KEYBOARD_STRONG, intensity);
                 }
             }
             if (duration == 0) {
                 duration = playLivetapWaveform(effectId, intensity);
+            }
+            if (duration == 0 && effectId == LiveTapWaveforms.PRIMITIVE_TICK) {
+                duration = playLivetapWaveform(LiveTapWaveforms.TICK, intensity);
             }
             if (duration > 0) {
                 scheduleLivetapFinish(duration, /* singleWaveform= */ true,

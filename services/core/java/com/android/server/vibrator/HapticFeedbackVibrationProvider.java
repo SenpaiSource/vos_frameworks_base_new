@@ -236,10 +236,10 @@ public final class HapticFeedbackVibrationProvider {
                         HapticFeedbackConstants.VIRTUAL_KEY_RELEASE,
                         HapticFeedbackConstants.DRAG_CROSSING, HapticFeedbackConstants.GESTURE_START,
                         HapticFeedbackConstants.GESTURE_END, HapticFeedbackConstants.EDGE_RELEASE,
+                        HapticFeedbackConstants.EDGE_SQUEEZE,
                         HapticFeedbackConstants.CONFIRM -> VibrationEffect.EFFECT_HEAVY_CLICK;
                 case HapticFeedbackConstants.CALENDAR_DATE -> VibrationEffect.EFFECT_THUD;
                 case HapticFeedbackConstants.REJECT -> VibrationEffect.EFFECT_DOUBLE_CLICK;
-                case HapticFeedbackConstants.EDGE_SQUEEZE -> VibrationEffect.EFFECT_TEXTURE_TICK;
                 default -> -1;
             };
             if (waveforms.get(LiveTapWaveforms.fromPrebaked(effect)) != null) {
